@@ -1,5 +1,6 @@
 package com.sky.service;
 
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
@@ -19,4 +20,12 @@ public interface EmployeeService {
 
 
     PageResult queryEmp(EmployeePageQueryDTO employeePageQueryDTO);
+
+    void empStatus(Integer status, Long id);
+
+    Employee getById(Long id);
+
+    void editEmp(EmployeeDTO employeeDTO);
+
+
 }

@@ -6,9 +6,11 @@ import com.sky.constant.MessageConstant;
 import com.sky.constant.PasswordConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.context.BaseContext;
+import com.sky.dto.CategoryDTO;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
+import com.sky.entity.Category;
 import com.sky.entity.Employee;
 import com.sky.exception.AccountLockedException;
 import com.sky.exception.AccountNotFoundException;
@@ -97,6 +99,36 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         return pageResult;
     }
+
+    @Override
+    public void empStatus(Integer status, Long id) {
+//        Employee employee= employeeMapper.getById(id);
+        Employee employee = Employee.builder()
+                .status(status)
+                .id(id)
+                .build();
+
+        employeeMapper.chEmpStatus(employee);
+
+    }
+
+    @Override
+    public Employee getById(Long id) {
+        return  employeeMapper.getById(id);
+    }
+
+    @Override
+    public void editEmp(EmployeeDTO employeeDTO) {
+        Employee employee=new Employee();
+        BeanUtils.copyProperties(employeeDTO,employee);
+
+        employee.setUpdateTime(LocalDateTime.now());
+        employee.setUpdateUser(BaseContext.getCurrentId());
+
+        employeeMapper.chEmpStatus(employee);
+    }
+
+
 
 
 }
