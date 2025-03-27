@@ -32,4 +32,7 @@ public interface CategoryMapper {
 
 
     List<Category> select(Integer type);
+
+    @Select("select name from category where id=#{cateId}")
+    String getNameById(Long cateId);
 }

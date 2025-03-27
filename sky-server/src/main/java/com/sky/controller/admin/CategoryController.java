@@ -24,8 +24,6 @@ public class CategoryController {
     @Autowired
     private CategoryService categoryService;
 
-    @Autowired
-    private JwtProperties jwtProperties;
 
     @PostMapping
     @ApiOperation("添加分类")
