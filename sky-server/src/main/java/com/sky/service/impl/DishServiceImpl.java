@@ -9,7 +9,6 @@ import com.sky.dto.DishDTO;
 import com.sky.dto.DishPageQueryDTO;
 import com.sky.entity.Dish;
 import com.sky.entity.DishFlavor;
-import com.sky.entity.SetmealDish;
 import com.sky.exception.DeletionNotAllowedException;
 import com.sky.mapper.CategoryMapper;
 import com.sky.mapper.DishFlavorMapper;
@@ -18,13 +17,11 @@ import com.sky.mapper.SetmealDishMapper;
 import com.sky.result.PageResult;
 import com.sky.service.DishService;
 import com.sky.vo.DishVO;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -82,7 +79,7 @@ public class DishServiceImpl implements DishService {
             }
         }
 //        第二还要判断该菜品是否关联到套餐，如果关联到了不能删除
-        List<Long> dishIds=setmealDishMapper.getSetmealIdByDishId(ids);
+        List<Long> dishIds= setmealDishMapper.getSetmealIdByDishId(ids);
         if(dishIds!=null&&dishIds.size()>0){
 //            说明关联到套餐了
             throw new DeletionNotAllowedException(MessageConstant.DISH_BE_RELATED_BY_SETMEAL);

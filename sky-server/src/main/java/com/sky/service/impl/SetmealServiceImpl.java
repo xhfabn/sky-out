@@ -1,0 +1,100 @@
+package com.sky.service.impl;
+
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
+import com.sky.dto.SetmealDTO;
+import com.sky.dto.SetmealPageQueryDTO;
+import com.sky.entity.Setmeal;
+import com.sky.entity.SetmealDish;
+import com.sky.mapper.SetmealDishMapper;
+import com.sky.mapper.SetmealMapper;
+import com.sky.result.PageResult;
+import com.sky.service.SetmealService;
+import com.sky.vo.SetmealVO;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@Slf4j
+public class SetmealServiceImpl implements SetmealService {
+
+    @Autowired
+    private SetmealDishMapper setmealDishMapper;
+
+    @Autowired
+    private SetmealMapper setmealMapper;
+
+    @Override
+    public void addSetmeal(SetmealDTO setmealDTO) {
+        Setmeal setmeal=new Setmeal();
+        log.info("id值为：{}",setmealDTO.getId());
+        BeanUtils.copyProperties(setmealDTO,setmeal);
+//        操作setmeal数据库
+        setmealMapper.insert(setmeal);
+//        获取setmeal数据库与setmeal_dish数据库的连接部分
+        Long setmealId=setmealMapper.selectId(setmeal);
+        List<SetmealDish> setmealDishList=setmealDTO.getSetmealDishes();
+        if(setmeal!=null){
+            for (SetmealDish dish : setmealDishList) {
+                SetmealDish setmealDish=new SetmealDish();
+                setmealDish.setSetmealId(setmealId);
+                setmealDish.setDishId(dish.getDishId());
+                setmealDish.setCopies(dish.getCopies());
+                setmealDish.setName(dish.getName());
+                setmealDish.setPrice(dish.getPrice());
+                setmealDish.setId(dish.getId());
+                setmealDishMapper.inert(setmealDish);
+            }
+        }
+
+
+
+    }
+
+    @Override
+    public PageResult pageQuery(SetmealPageQueryDTO setmealPageQueryDTO) {
+        PageHelper.startPage(setmealPageQueryDTO.getPage(),setmealPageQueryDTO.getPageSize());
+        Page<SetmealVO> setmealVOPage=setmealMapper.pageQuery(setmealPageQueryDTO);
+       return new  PageResult(setmealVOPage.getTotal(),setmealVOPage.getResult());
+    }
+
+    @Override
+    public SetmealVO getById(Long id) {
+        SetmealVO setmealVO=setmealMapper.getById(id);
+        List<SetmealDish> setmealDishList=setmealDishMapper.getmealDishBysetmealId(id);
+        setmealVO.setSetmealDishes(setmealDishList);
+        return setmealVO ;
+    }
+
+    @Override
+    public void deleteSetmeal(List<Long> ids) {
+//        删除数据包括两个数据库
+        setmealMapper.delete(ids);
+        setmealDishMapper.delete(ids);
+    }
+
+    @Override
+    public void changeStatus(Integer status, Long id) {
+        setmealMapper.changeStatus(status,id);
+    }
+
+    @Override
+    public void updateSeatMeal(SetmealDTO setmealDTO) {
+        Setmeal setmeal=new Setmeal();
+        BeanUtils.copyProperties(setmealDTO,setmeal);
+        setmealMapper.update(setmeal);
+        Long setmealId=setmealMapper.selectId(setmeal);
+        setmealDishMapper.deleteById(setmealId);
+        List<SetmealDish> setmealDishList=setmealDTO.getSetmealDishes();
+        if(setmealDishList!=null&&setmealDishList.size()>0){
+            setmealDishList.forEach(setmealDish ->
+                    setmealDish.setSetmealId(setmealId));
+            setmealDishMapper.inertDish(setmealDishList);
+        }
+
+    }
+}

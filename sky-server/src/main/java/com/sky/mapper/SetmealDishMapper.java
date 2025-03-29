@@ -1,11 +1,7 @@
 package com.sky.mapper;
 
-import com.github.pagehelper.Page;
-import com.sky.annonation.AutoFill;
-import com.sky.dto.DishPageQueryDTO;
-import com.sky.entity.Dish;
-import com.sky.enumeration.OperationType;
-import com.sky.vo.DishVO;
+import com.sky.entity.SetmealDish;
+import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -16,4 +12,21 @@ public interface SetmealDishMapper {
 
 
     List<Long> getSetmealIdByDishId(List<Long> dishIds);
+
+    @Select("select count(id) from setmeal where category_id = #{categoryId}")
+    Integer countByCategoryId(Long id);
+
+    void inert(SetmealDish setmealDish);
+
+    @Select("select * from setmeal_dish where setmeal_id=#{id}")
+    List<SetmealDish> getmealDishBysetmealId(Long id);
+
+    void delete(List<Long> ids);
+
+
+
+    @Delete("delete from setmeal_dish where setmeal_id=#{id}")
+    void deleteById(Long setmealId);
+
+    void inertDish(List<SetmealDish> setmealDishList);
 }
