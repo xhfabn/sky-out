@@ -12,9 +12,11 @@ import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/admin/dish")
@@ -24,12 +26,16 @@ public class DishController {
 
     @Autowired
     private DishService dishService;
+    @Autowired
+    private RedisTemplate redisTemplate;
 
     @PostMapping
     @ApiOperation("新增菜品")
     public Result addDish(@RequestBody DishDTO dishDTO){
         log.info("开始新增菜品：{}",dishDTO);
         dishService.addDish(dishDTO);
+        String key="dish_"+dishDTO.getCategoryId();
+        redisTemplate.delete(key);
         return Result.success();
     }
     @GetMapping("/page")
@@ -45,6 +51,7 @@ public class DishController {
     public Result deleteDish(@RequestParam List<Long> ids){
         log.info("批量删除菜品：{}",ids);
         dishService.deleteDish(ids);
+        cleanCache("dish_*");
         return Result.success();
     }
 
@@ -68,6 +75,7 @@ public class DishController {
     public Result dishStatus(@PathVariable Integer status,Long id){
         log.info("菜品的起售，停售：{}{}",status,id);
         dishService.updateStatus(status,id);
+        cleanCache("dish_*");
         return Result.success();
     }
 
@@ -76,6 +84,14 @@ public class DishController {
     public Result updateDish(@RequestBody DishDTO dishDTO ){
         log.info("修改菜品：{}",dishDTO);
         dishService.updateDishvo(dishDTO);
+        cleanCache("dish_*");
+
         return Result.success();
+    }
+
+    public void cleanCache(String pattern){
+        Set keys=redisTemplate.keys(pattern);
+        redisTemplate.delete(keys);
+        log.info("已清除所有的缓存");
     }
 }
