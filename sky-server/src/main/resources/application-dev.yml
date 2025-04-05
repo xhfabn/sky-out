@@ -21,3 +21,10 @@ sky:
   wechat:
     appid: wxd49a4d1c68be1046
     secret: b5c06cc385a2c856bc3376f5b0ea1f93
+    mchid: 1561414331
+    mchSerialNo: 4B3B3DC35414AD50B1B755BAF8DE9CC7CF407606
+    privateKeyFilePath: C:\software\apiclient_key.pem
+    apiV3Key: CZBK51236435wxpay435434323FFDuv3
+    weChatPayCertFilePath: C:\software\wechatpay_166D96F876F45C7D07CE98952A96EC980368ACFC.pem
+    notifyUrl: http://433c6990.r29.cpolar.top/notify/paySuccess
+    refundNotifyUrl: http://433c6990.r29.cpolar.top/notify/refundSuccess

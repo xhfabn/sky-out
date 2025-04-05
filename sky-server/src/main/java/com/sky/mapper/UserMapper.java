@@ -18,5 +18,9 @@ public interface UserMapper {
     @Select("select * from user where openid=#{openid}")
     User selectUserById(String openid);
 
+
     void insertUserById(User user);
+
+    @Select("select * from user where id=#{id}")
+    User getById(Long userId);
 }
