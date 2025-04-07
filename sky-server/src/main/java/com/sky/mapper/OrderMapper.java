@@ -11,6 +11,7 @@ import org.apache.ibatis.annotations.Update;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface OrderMapper {
@@ -45,4 +46,6 @@ public interface OrderMapper {
 
     @Select("select * from orders where status=#{status}")
     List<Orders> getByStatus(Integer status);
+
+    Double sumByMap(Map map);
 }
