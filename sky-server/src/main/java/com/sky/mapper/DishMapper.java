@@ -14,6 +14,7 @@ import org.apache.ibatis.annotations.Update;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Mapper
 public interface DishMapper {
@@ -46,4 +47,6 @@ public interface DishMapper {
 
     @AutoFill(value = OperationType.UPDATE)
     void updateDish(Dish dish);
+
+    Integer countByMap(Map map);
 }

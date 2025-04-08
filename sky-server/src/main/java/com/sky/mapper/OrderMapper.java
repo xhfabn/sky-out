@@ -1,6 +1,7 @@
 package com.sky.mapper;
 
 import com.github.pagehelper.Page;
+import com.sky.dto.GoodsSalesDTO;
 import com.sky.dto.OrdersDTO;
 import com.sky.dto.OrdersPageQueryDTO;
 import com.sky.entity.Orders;
@@ -35,6 +36,7 @@ public interface OrderMapper {
     void deleteById(Long id);
 
     Page<Orders> adminQueryPage(OrdersPageQueryDTO ordersPageQueryDTO);
+
     @Select("select * from orders order by order_time desc ")
     Page<Orders> queryPageAll(OrdersDTO ordersDTO);
 
@@ -48,4 +50,14 @@ public interface OrderMapper {
     List<Orders> getByStatus(Integer status);
 
     Double sumByMap(Map map);
+
+    @Select("select count(id) from orders where order_time between #{beginTime} and #{endTime}")
+    Integer getByTime(LocalDateTime beginTime, LocalDateTime endTime);
+
+    @Select("select count(id) from orders where status=#{status} and order_time between #{beginTime} and #{endTime}")
+    Integer getByTimeAndStatus(LocalDateTime beginTime, LocalDateTime endTime, Integer status);
+
+    List<GoodsSalesDTO> getSalesTop(LocalDateTime beginTime, LocalDateTime endTime);
+
+    Integer countByMap(Map map);
 }
