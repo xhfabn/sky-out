@@ -206,6 +206,7 @@ public class ReportServiceImpl implements ReportService {
             XSSFRow row=sheet.getRow(3);
             row.getCell(2).setCellValue(businessData.getTurnover());
             row.getCell(4).setCellValue(businessData.getOrderCompletionRate());
+
             row.getCell(6).setCellValue(businessData.getNewUsers());
             //获得第五行
             row = sheet.getRow(4);
